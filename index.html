@@ -175,7 +175,8 @@ function setMode(m, keep) {
   pop.hidden = true; back.hidden = true;
   if (!keep) window.scrollTo(0, pos[m] || 0);
 }
-bp.onclick = () => setMode('poster'); br.onclick = () => setMode('read');
+const flip = m => setMode(mode === m ? (m === 'poster' ? 'read' : 'poster') : m);
+bp.onclick = () => flip('poster'); br.onclick = () => flip('read');
 setMode(window.matchMedia('(max-width: 899px)').matches ? 'read' : 'poster', true);
 
 /* zoom in poster view */
