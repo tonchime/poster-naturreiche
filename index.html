@@ -26,7 +26,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 8; background: var(--paper); border-bottom: 1px solid var(--rule);
   display: flex; align-items: center; gap: 12px;
   padding-block: 8px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
-.bar .nm { font-weight: 600; font-size: 14px; flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.bar .nm { font-weight: 600; font-size: 14px; flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.seg, .zoom { flex: none }
 .seg { display: inline-flex; border: 1px solid var(--green); border-radius: 6px; overflow: hidden }
 .seg button, .zoom button, .fit { font: 600 13px var(--sans); color: var(--green); background: var(--paper); border: 0; padding: 6px 12px; cursor: pointer }
 .seg button[aria-pressed="true"] { background: var(--green); color: var(--paper) }
@@ -165,12 +166,14 @@ const D = {"notes": {"1": {"t": "Forme e resti", "h": "Il rombo indica una forma
 const $ = s => document.querySelector(s);
 const poster = $('#poster'), read = $('#read'), bp = $('#bp'), br = $('#br'), zoomBox = $('#zoom'), pop = $('#pop'), back = $('#back');
 let mode = null;
+const pos = {};
 function setMode(m, keep) {
+  if (mode) pos[mode] = window.scrollY;
   mode = m;
   poster.hidden = m !== 'poster'; read.hidden = m !== 'read'; zoomBox.hidden = m !== 'poster';
   bp.setAttribute('aria-pressed', m === 'poster'); br.setAttribute('aria-pressed', m === 'read');
   pop.hidden = true; back.hidden = true;
-  if (!keep) window.scrollTo(0, 0);
+  if (!keep) window.scrollTo(0, pos[m] || 0);
 }
 bp.onclick = () => setMode('poster'); br.onclick = () => setMode('read');
 setMode(window.matchMedia('(max-width: 899px)').matches ? 'read' : 'poster', true);
