@@ -6,7 +6,10 @@ wird; bei mehreren Stufen multipliziert sich das (v202: 11 Mio. Zeichenbefehle, 
 Dieses Skript schreibt alle Formulare in einen einzigen Inhaltsstrom und laesst alles weg, was
 ausserhalb des jeweils geltenden Ausschnitts liegt. Bild, Text, Schriften und Links bleiben gleich.
 
-    python3 tools/pdf_flach.py EIN.pdf AUS.pdf
+    python3 tools/pdf_flach.py EIN.pdf AUS.pdf [x0,y0,x1,y1 ...]
+
+Optionale Rechtecke (PyMuPDF-Koordinaten, y von oben): Textbloecke, deren Mitte darin liegt, werden
+wirklich entfernt (zum Ersetzen eines Textes ohne Abdeckung; neuer Text danach mit insert_text).
 
 Danach immer tools/pruefung.py laufen lassen (Bildvergleich und Messwerte)."""
 import sys, pikepdf
@@ -78,8 +81,10 @@ class FontInfo:
         return list(b)
 
 class Flattener:
-    def __init__(self, pdf):
+    def __init__(self, pdf, remove=()):
         self.pdf = pdf
+        self.remove = list(remove)   # rects (PDF user space): text blocks centred inside are really removed
+        self.removed = []
         self.newres = {k: pikepdf.Dictionary() for k in ('/Font', '/ExtGState', '/ColorSpace', '/Pattern', '/Shading', '/XObject', '/Properties')}
         self.names = {}       # (cat, key) -> new name
         self.fontinfo = {}
@@ -201,14 +206,38 @@ class Flattener:
                 continue
             # ---- text
             if op == 'BT':
-                intext = True; text_buf = [CSI([], Operator('BT'))]; text_bbox = None; text_force = False
+                intext = True; text_buf = [CSI([], Operator('BT'))]; text_info = [None]; text_bbox = None; text_force = False
                 tm = [1, 0, 0, 1, 0, 0]; tlm = list(tm); continue
             if op == 'ET':
-                text_buf.append(CSI([], Operator('ET')))
+                text_buf.append(CSI([], Operator('ET'))); text_info.append(None)
                 vis = text_force or (text_bbox is not None and hits(text_bbox, gs['clip']))
-                for t in text_buf:
-                    if not vis and not isinstance(t, ContentStreamInlineImage) and str(t.operator) in SHOW:
-                        self.dropped += 1; continue
+                if vis and text_bbox is not None and self.remove:
+                    cx, cy = (text_bbox[0] + text_bbox[2]) / 2, (text_bbox[1] + text_bbox[3]) / 2
+                    if any(r[0] <= cx <= r[2] and r[1] <= cy <= r[3] for r in self.remove):
+                        vis = False; self.removed.append(tuple(round(v, 1) for v in text_bbox))
+                # per text-show culling: a block that crosses the clip edge keeps only the visible shows,
+                # each placed with an absolute Tm (relative positioning ops are dropped)
+                shows = [k for k, inf in enumerate(text_info) if inf is not None]
+                opvis = {k: (hits(text_info[k][0], gs['clip']) if (vis and not text_force) else vis) for k in shows}
+                partial = vis and not text_force and not all(opvis.values())
+                for k, t in enumerate(text_buf):
+                    name = opname(t)
+                    if k in opvis:
+                        if not opvis[k]:
+                            self.dropped += 1
+                            if partial and name == '"':
+                                self.out.append(CSI([t.operands[0]], Operator('Tw'))); self.out.append(CSI([t.operands[1]], Operator('Tc')))
+                            continue
+                        if partial:
+                            self.out.append(CSI([round(v, 6) for v in text_info[k][1]], Operator('Tm')))
+                            if name in ("'", '"'):
+                                if name == '"':
+                                    self.out.append(CSI([t.operands[0]], Operator('Tw'))); self.out.append(CSI([t.operands[1]], Operator('Tc')))
+                                self.out.append(CSI([t.operands[-1]], Operator('Tj'))); continue
+                        self.out.append(t); continue
+                    if partial and name in ('Td', 'Tm', 'T*'): continue
+                    if partial and name == 'TD':
+                        self.out.append(CSI([-num(t.operands[1])], Operator('TL'))); continue
                     self.out.append(t)
                 intext = False; continue
             if op == 'Tf':
@@ -249,9 +278,11 @@ class Flattener:
                 trm = mul(tm, gs['ctm'])
                 rb = rect_t(trm, r)
                 text_bbox = rb if text_bbox is None else (min(text_bbox[0], rb[0]), min(text_bbox[1], rb[1]), max(text_bbox[2], rb[2]), max(text_bbox[3], rb[3]))
+                show_info = (rb, list(tm))
                 tm = mul([1, 0, 0, 1, x, 0], tm)
             if intext:
                 text_buf.append(CSI(operands, Operator(op)))
+                text_info.append(show_info if op in SHOW else None)
             else:
                 self.emit(operands, op)
         assert not stack, 'unbalanced q/Q'
@@ -289,11 +320,13 @@ def prune(ins):
         i += 1
     return out
 
-def main(src, dst):
+def main(src, dst, remove_top=()):
+    """remove_top: rects in PyMuPDF coordinates (y from the top) whose text blocks are removed (replace text without layers)"""
     pdf = pikepdf.open(src)
     page = pdf.pages[0]
     mb = [num(v) for v in page.obj.MediaBox]
-    fl = Flattener(pdf)
+    H = num(page.obj.MediaBox[3])
+    fl = Flattener(pdf, [(r[0], H - r[3], r[2], H - r[1]) for r in remove_top])
     fl.run(pikepdf.parse_content_stream(page.obj), page.obj.Resources, [1, 0, 0, 1, 0, 0], tuple(mb))
     n0 = len(fl.out); fl.out = prune(fl.out); print('pruned', n0, '->', len(fl.out))
     data = pikepdf.unparse_content_stream(fl.out)
@@ -305,7 +338,9 @@ def main(src, dst):
     pdf.remove_unreferenced_resources()
     pdf.save(dst, compress_streams=True, object_stream_mode=pikepdf.ObjectStreamMode.generate,
              stream_decode_level=pikepdf.StreamDecodeLevel.generalized, recompress_flate=True)
+    if remove_top: print('removed text blocks', len(fl.removed), fl.removed)
     print('ops processed', fl.count, 'emitted', len(fl.out), 'dropped units', fl.dropped)
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    rm = [tuple(float(v) for v in a.split(',')) for a in sys.argv[3:]]
+    main(sys.argv[1], sys.argv[2], rm)
