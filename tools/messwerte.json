@@ -1,0 +1,47 @@
+{
+ "hinweis": "Messwerte je Fassung (tools/pruefung.py). Verglichen wird mit dem letzten Eintrag ohne \"gueltig\": false.",
+ "eintraege": [
+  {
+   "fassung": "202-verschachtelt",
+   "datum": "2026-12-04",
+   "gueltig": false,
+   "grund": "Gegenbeispiel: PDF aus Ausschnitten mehrerer Vorfassungen zusammengesetzt (Lagen), in Edge sehr langsam; Webseite v201 mit <use>-Lagen, Laden ca. 10 s. Nicht ablegen.",
+   "werte": {
+    "pdf_bytes": 1216294,
+    "pdf_formulare": 44,
+    "pdf_tiefe": 6,
+    "pdf_befehle": 53331,
+    "pdf_ausgefuehrt": 11043381,
+    "pdf_render_s": 5.455,
+    "pdf_faktor": 207.07,
+    "svg_bytes": 4062255,
+    "svg_elemente": 25599,
+    "svg_lagen": 27,
+    "svg_ausgefuehrt": 512181,
+    "svg_faktor": 20.01
+   }
+  },
+  {
+   "fassung": "202",
+   "datum": "2026-12-04",
+   "werte": {
+    "pdf_bytes": 1047713,
+    "pdf_formulare": 0,
+    "pdf_tiefe": 0,
+    "pdf_befehle": 96589,
+    "pdf_ausgefuehrt": 96589,
+    "pdf_render_s": 0.09,
+    "pdf_faktor": 1.0,
+    "svg_bytes": 6585126,
+    "svg_elemente": 45534,
+    "svg_lagen": 0,
+    "svg_ausgefuehrt": 42256,
+    "svg_faktor": 0.93,
+    "webp_bytes": 1131646,
+    "html_bytes": 170204,
+    "web_computer_ms": 1121,
+    "web_handy_ms": 631
+   }
+  }
+ ]
+}
