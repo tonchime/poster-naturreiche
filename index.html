@@ -121,13 +121,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .credit { margin: 22px 0 0; text-align: right; font-size: 14px; color: var(--ink) }
 .back { position: fixed; z-index: 12; right: max(16px, calc(env(safe-area-inset-right, 0px) + 16px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
   font: 600 14px var(--sans); background: var(--green); color: var(--paper); border: 0; border-radius: 22px; padding: 10px 16px; box-shadow: 0 6px 18px var(--shade); cursor: pointer }
-@media (max-width: 520px) { .zoom { display: none } }
+@media (max-width: 520px) { .zoom { display: none } .bar .vbar .vl { display: none } }
+.bar .vbar { flex: 0 0 auto; font-size: 13px; color: var(--muted); white-space: nowrap }
+.bar .vbar .vs { display: none }
+@media (max-width: 520px) { .bar .vbar .vs { display: inline } }
 </style>
 </head>
 <body>
 
 <div class="bar">
   <span class="nm">L&#x27;uomo e i regni della natura nella storia della Terra secondo Steiner</span>
+  <span class="vbar" title="Versione 202 · 4.12.2026"><span class="vl">Versione </span><span class="vs">v</span>202</span>
   <span class="zoom" id="zoom"><button type="button" id="zout" aria-label="Riduci">−</button><output id="zval">100%</output><button type="button" id="zin" aria-label="Ingrandisci">+</button></span>
   <span class="seg" role="group" aria-label="Vista"><button type="button" id="bp" aria-pressed="true">Poster</button><button type="button" id="br" aria-pressed="false">Lettura</button></span>
 </div>
