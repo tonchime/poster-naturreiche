@@ -31,6 +31,7 @@ def rect_t(m, r):
 def inter(a, b):
     return (max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3]))
 def hits(r, clip):
+    if clip[0] > clip[2] + EPS or clip[1] > clip[3] + EPS: return False     # empty clip: nothing is visible
     return r[0] <= clip[2] + EPS and r[2] >= clip[0] - EPS and r[1] <= clip[3] + EPS and r[3] >= clip[1] - EPS
 def empty(r):
     return r[0] > r[2] or r[1] > r[3]
@@ -215,9 +216,10 @@ class Flattener:
             if op == 'ET':
                 text_buf.append(CSI([], Operator('ET'))); text_info.append(None)
                 vis = text_force or (text_bbox is not None and hits(text_bbox, gs['clip']))
-                if vis and text_bbox is not None and self.remove:
-                    cx, cy = (text_bbox[0] + text_bbox[2]) / 2, (text_bbox[1] + text_bbox[3]) / 2
-                    if any(r[0] <= cx <= r[2] and r[1] <= cy <= r[3] for r in self.remove):
+                if vis and text_bbox is not None and self.remove and not text_force:
+                    # whole block only if every text show in it is centred inside a remove rect (else per show, below)
+                    def inside(b): return any(r[0] <= (b[0] + b[2]) / 2 <= r[2] and r[1] <= (b[1] + b[3]) / 2 <= r[3] for r in self.remove)
+                    if all(inside(inf[0]) for inf in text_info if inf is not None):
                         vis = False; self.removed.append(tuple(round(v, 1) for v in text_bbox))
                 # per text-show culling: a block that crosses the clip edge keeps only the visible shows,
                 # each placed with an absolute Tm (relative positioning ops are dropped)
