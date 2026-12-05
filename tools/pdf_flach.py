@@ -82,12 +82,13 @@ class FontInfo:
         return list(b)
 
 class Flattener:
-    def __init__(self, pdf, remove=(), remove_paths=()):
+    def __init__(self, pdf, remove=(), remove_paths=(), remove_exact=()):
         self.pdf = pdf
         self.remove = list(remove)   # rects (PDF user space): text blocks centred inside are really removed
         self.removed = []
         self.remove_paths = list(remove_paths)   # rects (PDF user space): painted paths lying wholly inside are really removed
         self.removed_paths = []
+        self.remove_exact = list(remove_exact)   # path bboxes (PDF user space, without line width) removed when matching within 0.3 pt
         self.newres = {k: pikepdf.Dictionary() for k in ('/Font', '/ExtGState', '/ColorSpace', '/Pattern', '/Shading', '/XObject', '/Properties')}
         self.names = {}       # (cat, key) -> new name
         self.fontinfo = {}
@@ -147,7 +148,7 @@ class Flattener:
             if op in PAINT:
                 keep = True
                 if path_pts:
-                    pb = bbox_pts(path_pts)
+                    pb = raw = bbox_pts(path_pts)
                     if op in ('S', 's', 'B', 'B*', 'b', 'b*'):
                         e = gs['lw'] * scale_of(gs['ctm']) * 5 + 2
                         pb = (pb[0] - e, pb[1] - e, pb[2] + e, pb[3] + e)
@@ -157,6 +158,8 @@ class Flattener:
                     if pb is not None: gs['clip'] = inter(gs['clip'], pb)
                 elif op == 'n' or pb is None or not hits(pb, gs['clip']):
                     keep = False
+                elif self.remove_exact and any(all(abs(raw[i] - r[i]) <= 0.3 for i in range(4)) for r in self.remove_exact):
+                    keep = False; self.removed_paths.append(tuple(round(v, 1) for v in raw))
                 elif self.remove_paths and any(r[0] <= pb[0] and r[1] <= pb[1] and pb[2] <= r[2] and pb[3] <= r[3] for r in self.remove_paths):
                     keep = False; self.removed_paths.append(tuple(round(v, 1) for v in pb))
                 if keep:
@@ -331,14 +334,15 @@ def prune(ins):
         i += 1
     return out
 
-def main(src, dst, remove_top=(), remove_paths_top=()):
+def main(src, dst, remove_top=(), remove_paths_top=(), remove_exact_top=()):
     """remove_top: rects in PyMuPDF coordinates (y from the top) whose text blocks are removed (replace text without layers);
     remove_paths_top: rects in the same coordinates; painted paths (fills, rules) lying wholly inside are removed"""
     pdf = pikepdf.open(src)
     page = pdf.pages[0]
     mb = [num(v) for v in page.obj.MediaBox]
     H = num(page.obj.MediaBox[3])
-    fl = Flattener(pdf, [(r[0], H - r[3], r[2], H - r[1]) for r in remove_top], [(r[0], H - r[3], r[2], H - r[1]) for r in remove_paths_top])
+    fl = Flattener(pdf, [(r[0], H - r[3], r[2], H - r[1]) for r in remove_top], [(r[0], H - r[3], r[2], H - r[1]) for r in remove_paths_top],
+                   [(r[0], H - r[3], r[2], H - r[1]) for r in remove_exact_top])
     fl.run(pikepdf.parse_content_stream(page.obj), page.obj.Resources, [1, 0, 0, 1, 0, 0], tuple(mb))
     n0 = len(fl.out); fl.out = prune(fl.out); print('pruned', n0, '->', len(fl.out))
     data = pikepdf.unparse_content_stream(fl.out)
@@ -351,7 +355,7 @@ def main(src, dst, remove_top=(), remove_paths_top=()):
     pdf.save(dst, compress_streams=True, object_stream_mode=pikepdf.ObjectStreamMode.generate,
              stream_decode_level=pikepdf.StreamDecodeLevel.generalized, recompress_flate=True)
     if remove_top: print('removed text blocks', len(fl.removed), fl.removed)
-    if remove_paths_top: print('removed paths', len(fl.removed_paths), fl.removed_paths)
+    if remove_paths_top or remove_exact_top: print('removed paths', len(fl.removed_paths), fl.removed_paths)
     print('ops processed', fl.count, 'emitted', len(fl.out), 'dropped units', fl.dropped)
 
 if __name__ == '__main__':
