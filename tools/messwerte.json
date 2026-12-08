@@ -834,6 +834,28 @@
     "web_computer_ms": 905,
     "web_handy_ms": 502
    }
+  },
+  {
+   "fassung": "239",
+   "datum": "2026-12-08",
+   "werte": {
+    "pdf_bytes": 554568,
+    "pdf_formulare": 0,
+    "pdf_tiefe": 0,
+    "pdf_befehle": 66868,
+    "pdf_ausgefuehrt": 66868,
+    "pdf_render_s": 0.079,
+    "pdf_faktor": 1.0,
+    "svg_bytes": 4701620,
+    "svg_elemente": 30853,
+    "svg_lagen": 0,
+    "svg_ausgefuehrt": 26268,
+    "svg_faktor": 0.85,
+    "webp_bytes": 1313714,
+    "html_bytes": 207957,
+    "web_computer_ms": 779,
+    "web_handy_ms": 455
+   }
   }
  ]
 }
