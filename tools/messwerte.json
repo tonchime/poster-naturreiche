@@ -690,17 +690,39 @@
     "pdf_tiefe": 0,
     "pdf_befehle": 66984,
     "pdf_ausgefuehrt": 66984,
-    "pdf_render_s": 0.08,
+    "pdf_render_s": 0.081,
     "pdf_faktor": 1.0,
-    "svg_bytes": 4652456,
-    "svg_elemente": 30684,
+    "svg_bytes": 4707984,
+    "svg_elemente": 30870,
     "svg_lagen": 0,
-    "svg_ausgefuehrt": 26134,
+    "svg_ausgefuehrt": 26285,
     "svg_faktor": 0.85,
-    "webp_bytes": 1306854,
+    "webp_bytes": 1315896,
     "html_bytes": 206655,
-    "web_computer_ms": 882,
-    "web_handy_ms": 432
+    "web_computer_ms": 947,
+    "web_handy_ms": 421
+   }
+  },
+  {
+   "fassung": "233",
+   "datum": "2026-12-08",
+   "werte": {
+    "pdf_bytes": 555090,
+    "pdf_formulare": 0,
+    "pdf_tiefe": 0,
+    "pdf_befehle": 67020,
+    "pdf_ausgefuehrt": 67020,
+    "pdf_render_s": 0.079,
+    "pdf_faktor": 1.0,
+    "svg_bytes": 4707984,
+    "svg_elemente": 30870,
+    "svg_lagen": 0,
+    "svg_ausgefuehrt": 26285,
+    "svg_faktor": 0.85,
+    "webp_bytes": 1315896,
+    "html_bytes": 208019,
+    "web_computer_ms": 757,
+    "web_handy_ms": 399
    }
   }
  ]
