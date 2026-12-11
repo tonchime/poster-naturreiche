@@ -13098,10 +13098,6 @@
 <use data-text="2" xlink:href="#font_150_21" transform="matrix(12.25,0,0,-12.25,1272.0548,646)" fill="#006248"/>
 <use data-text="8" xlink:href="#font_150_27" transform="matrix(12.25,0,0,-12.25,1279.0496,646)" fill="#006248"/>
 <use data-text="]" xlink:href="#font_150_64" transform="matrix(12.25,0,0,-12.25,1286.0443,646)" fill="#006248"/>
-<use data-text="[" xlink:href="#font_150_62" transform="matrix(12.25,0,0,-12.25,839.5,972.15)" fill="#006248"/>
-<use data-text="2" xlink:href="#font_150_21" transform="matrix(12.25,0,0,-12.25,843.55477,972.15)" fill="#006248"/>
-<use data-text="8" xlink:href="#font_150_27" transform="matrix(12.25,0,0,-12.25,850.5495,972.15)" fill="#006248"/>
-<use data-text="]" xlink:href="#font_150_64" transform="matrix(12.25,0,0,-12.25,857.54428,972.15)" fill="#006248"/>
 </g>
 </g>
 <g clip-path="url(#clip_1024)">
@@ -33212,6 +33208,10 @@
 <path transform="matrix(1,0,0,-1,0,2632.9)" stroke-width=".4" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#526864" d="M610.3043 1842.5957 602.9504 1845.9898 606.9102 1849.9496Z"/>
 <path transform="matrix(1,0,0,-1,0,2632.9)" d="M828 1660.01 820.6461 1663.404 824.6059 1667.3639Z" fill="#526864"/>
 <path transform="matrix(1,0,0,-1,0,2632.9)" stroke-width=".4" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#526864" d="M828 1660.01 820.6461 1663.404 824.6059 1667.3639Z"/>
+<use data-text="[" xlink:href="#font_150_62" transform="matrix(12.25,0,0,-12.25,561,316)" fill="#006248"/>
+<use data-text="1" xlink:href="#font_150_20" transform="matrix(12.25,0,0,-12.25,565.05477,316)" fill="#006248"/>
+<use data-text="8" xlink:href="#font_150_27" transform="matrix(12.25,0,0,-12.25,572.0495,316)" fill="#006248"/>
+<use data-text="]" xlink:href="#font_150_64" transform="matrix(12.25,0,0,-12.25,579.04428,316)" fill="#006248"/>
 <use data-text="V" xlink:href="#font_1580_57" transform="matrix(12.2,0,0,-12.2,2203.3736,2774.4)" fill="#506467"/>
 <use data-text="e" xlink:href="#font_1580_72" transform="matrix(12.2,0,0,-12.2,2210.6448,2774.4)" fill="#506467"/>
 <use data-text="r" xlink:href="#font_1580_85" transform="matrix(12.2,0,0,-12.2,2217.489,2774.4)" fill="#506467"/>
@@ -33223,7 +33223,7 @@
 <use data-text=" " xlink:href="#font_1580_3" transform="matrix(12.2,0,0,-12.2,2253.0032,2774.4)" fill="#506467"/>
 <use data-text="2" xlink:href="#font_1580_21" transform="matrix(12.2,0,0,-12.2,2256.163,2774.4)" fill="#506467"/>
 <use data-text="9" xlink:href="#font_1580_28" transform="matrix(12.2,0,0,-12.2,2263.1295,2774.4)" fill="#506467"/>
-<use data-text="2" xlink:href="#font_1580_21" transform="matrix(12.2,0,0,-12.2,2270.0958,2774.4)" fill="#506467"/>
+<use data-text="3" xlink:href="#font_1580_22" transform="matrix(12.2,0,0,-12.2,2270.0958,2774.4)" fill="#506467"/>
 <use data-text=" " xlink:href="#font_1580_3" transform="matrix(12.2,0,0,-12.2,2277.062,2774.4)" fill="#506467"/>
 <use data-text="&#x00b7;" xlink:href="#font_1580_121" transform="matrix(12.2,0,0,-12.2,2280.222,2774.4)" fill="#506467"/>
 <use data-text=" " xlink:href="#font_1580_3" transform="matrix(12.2,0,0,-12.2,2283.4183,2774.4)" fill="#506467"/>
