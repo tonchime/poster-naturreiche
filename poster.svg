@@ -14812,10 +14812,6 @@
 <use data-text="1" xlink:href="#font_150_20" transform="matrix(12.25,0,0,-12.25,1504.0548,1024.5)" fill="#006248"/>
 <use data-text="8" xlink:href="#font_150_27" transform="matrix(12.25,0,0,-12.25,1511.0496,1024.5)" fill="#006248"/>
 <use data-text="]" xlink:href="#font_150_64" transform="matrix(12.25,0,0,-12.25,1518.0443,1024.5)" fill="#006248"/>
-<use data-text="[" xlink:href="#font_150_62" transform="matrix(12.25,0,0,-12.25,700,1129)" fill="#006248"/>
-<use data-text="1" xlink:href="#font_150_20" transform="matrix(12.25,0,0,-12.25,704.05477,1129)" fill="#006248"/>
-<use data-text="8" xlink:href="#font_150_27" transform="matrix(12.25,0,0,-12.25,711.0495,1129)" fill="#006248"/>
-<use data-text="]" xlink:href="#font_150_64" transform="matrix(12.25,0,0,-12.25,718.04428,1129)" fill="#006248"/>
 <use data-text="[" xlink:href="#font_150_62" transform="matrix(12.25,0,0,-12.25,667,129.12012)" fill="#006248"/>
 <use data-text="1" xlink:href="#font_150_20" transform="matrix(12.25,0,0,-12.25,671.05477,129.12012)" fill="#006248"/>
 <use data-text="8" xlink:href="#font_150_27" transform="matrix(12.25,0,0,-12.25,678.0495,129.12012)" fill="#006248"/>
@@ -34130,7 +34126,7 @@
 <use data-text=" " xlink:href="#font_1731_3" transform="matrix(12.2,0,0,-12.2,2253.0032,2774.4)" fill="#506467"/>
 <use data-text="2" xlink:href="#font_1731_21" transform="matrix(12.2,0,0,-12.2,2256.163,2774.4)" fill="#506467"/>
 <use data-text="6" xlink:href="#font_1731_25" transform="matrix(12.2,0,0,-12.2,2263.1295,2774.4)" fill="#506467"/>
-<use data-text="8" xlink:href="#font_1731_27" transform="matrix(12.2,0,0,-12.2,2270.0958,2774.4)" fill="#506467"/>
+<use data-text="9" xlink:href="#font_1731_28" transform="matrix(12.2,0,0,-12.2,2270.0958,2774.4)" fill="#506467"/>
 <use data-text=" " xlink:href="#font_1731_3" transform="matrix(12.2,0,0,-12.2,2277.062,2774.4)" fill="#506467"/>
 <use data-text="&#x00b7;" xlink:href="#font_1731_121" transform="matrix(12.2,0,0,-12.2,2280.222,2774.4)" fill="#506467"/>
 <use data-text=" " xlink:href="#font_1731_3" transform="matrix(12.2,0,0,-12.2,2283.4183,2774.4)" fill="#506467"/>
