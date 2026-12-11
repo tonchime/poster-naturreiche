@@ -1658,7 +1658,7 @@
     "pdf_tiefe": 0,
     "pdf_befehle": 59495,
     "pdf_ausgefuehrt": 59495,
-    "pdf_render_s": 0.094,
+    "pdf_render_s": 0.084,
     "pdf_faktor": 1.0,
     "svg_bytes": 4664532,
     "svg_elemente": 30021,
@@ -1666,9 +1666,9 @@
     "svg_ausgefuehrt": 25774,
     "svg_faktor": 0.86,
     "webp_bytes": 1358874,
-    "html_bytes": 205574,
-    "web_computer_ms": 842,
-    "web_handy_ms": 372
+    "html_bytes": 206038,
+    "web_computer_ms": 1065,
+    "web_handy_ms": 382
    }
   }
  ]
