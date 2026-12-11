@@ -1878,7 +1878,7 @@
     "pdf_tiefe": 0,
     "pdf_befehle": 59432,
     "pdf_ausgefuehrt": 59432,
-    "pdf_render_s": 0.078,
+    "pdf_render_s": 0.089,
     "pdf_faktor": 1.0,
     "svg_bytes": 4680401,
     "svg_elemente": 30207,
@@ -1887,8 +1887,30 @@
     "svg_faktor": 0.86,
     "webp_bytes": 1380546,
     "html_bytes": 212694,
-    "web_computer_ms": 817,
-    "web_handy_ms": 303
+    "web_computer_ms": 978,
+    "web_handy_ms": 362
+   }
+  },
+  {
+   "fassung": "287",
+   "datum": "2026-12-11",
+   "werte": {
+    "pdf_bytes": 625604,
+    "pdf_formulare": 0,
+    "pdf_tiefe": 0,
+    "pdf_befehle": 59298,
+    "pdf_ausgefuehrt": 59298,
+    "pdf_render_s": 0.095,
+    "pdf_faktor": 1.0,
+    "svg_bytes": 4677944,
+    "svg_elemente": 30212,
+    "svg_lagen": 0,
+    "svg_ausgefuehrt": 26004,
+    "svg_faktor": 0.86,
+    "webp_bytes": 1381828,
+    "html_bytes": 212182,
+    "web_computer_ms": 920,
+    "web_handy_ms": 377
    }
   }
  ]
