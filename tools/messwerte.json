@@ -2661,6 +2661,28 @@
     "web_handy_ms": 489
    },
    "grund": "v324 zweiter Bau gleicher Fassung"
+  },
+  {
+   "fassung": "325",
+   "datum": "2026-12-13",
+   "werte": {
+    "pdf_bytes": 551553,
+    "pdf_formulare": 0,
+    "pdf_tiefe": 0,
+    "pdf_befehle": 65804,
+    "pdf_ausgefuehrt": 65804,
+    "pdf_render_s": 0.102,
+    "pdf_faktor": 1.0,
+    "svg_bytes": 4715120,
+    "svg_elemente": 30629,
+    "svg_lagen": 0,
+    "svg_ausgefuehrt": 26512,
+    "svg_faktor": 0.87,
+    "webp_bytes": 1475242,
+    "html_bytes": 216809,
+    "web_computer_ms": 1121,
+    "web_handy_ms": 568
+   }
   }
  ]
 }
