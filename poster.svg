@@ -27587,7 +27587,7 @@
 <use data-text="]" xlink:href="#font_635_64" transform="matrix(12.9,0,0,-12.9,1734.2577,2887.4)" fill="#006248"/>
 <path transform="matrix(1,0,0,-1,0,2632.9)" stroke-width="1.519881" stroke-linecap="butt" stroke-dasharray="4.639636,3.309741" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#526864" d="M555 2320.5008V1912.9L860 1607.9V1542.9"/>
 <path transform="matrix(1,0,0,-1,0,2632.9)" stroke-width="1.519881" stroke-linecap="butt" stroke-dasharray="4.639636,3.309741" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#526864" d="M470 2326.5289V1929.9L695.3459 1704.5541"/>
-<path transform="matrix(1,0,0,-1,0,2632.9)" stroke-width="1.519881" stroke-linecap="butt" stroke-dasharray="4.639636,3.309741" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#526864" d="M322.1 2056.4V2009.4L716 1615.5"/>
+<path transform="matrix(1,0,0,-1,0,2632.9)" stroke-width="1.519881" stroke-linecap="butt" stroke-dasharray="4.639636,3.309741" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#526864" d="M322.1 2009.4 716 1615.5"/>
 <path transform="matrix(1,0,0,-1,0,2632.9)" d="M860 1535.9 857.2 1543.5H862.8Z" fill="#526864"/>
 <path transform="matrix(1,0,0,-1,0,2632.9)" stroke-width=".4" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#526864" d="M860 1535.9 857.2 1543.5H862.8Z"/>
 <path transform="matrix(1,0,0,-1,0,2632.9)" d="M700.2424 1699.6576 692.9424 1703.0576 696.8424 1706.9577Z" fill="#526864"/>
@@ -27704,7 +27704,7 @@
 <use data-text=" " xlink:href="#font_1015_3" transform="matrix(12.2,0,0,-12.2,2485.2044,2891.5)" fill="#506467"/>
 <use data-text="3" xlink:href="#font_1015_22" transform="matrix(12.2,0,0,-12.2,2488.3643,2891.5)" fill="#506467"/>
 <use data-text="3" xlink:href="#font_1015_22" transform="matrix(12.2,0,0,-12.2,2495.3306,2891.5)" fill="#506467"/>
-<use data-text="3" xlink:href="#font_1015_22" transform="matrix(12.2,0,0,-12.2,2502.2969,2891.5)" fill="#506467"/>
+<use data-text="4" xlink:href="#font_1015_23" transform="matrix(12.2,0,0,-12.2,2502.2969,2891.5)" fill="#506467"/>
 <use data-text=" " xlink:href="#font_1015_3" transform="matrix(12.2,0,0,-12.2,2509.2633,2891.5)" fill="#506467"/>
 <use data-text="&#x00b7;" xlink:href="#font_1015_121" transform="matrix(12.2,0,0,-12.2,2512.423,2891.5)" fill="#506467"/>
 <use data-text=" " xlink:href="#font_1015_3" transform="matrix(12.2,0,0,-12.2,2515.6195,2891.5)" fill="#506467"/>
