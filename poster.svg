@@ -8270,8 +8270,7 @@
 <path transform="matrix(1,0,0,-1,0,2581.9)" stroke-width="1.519881" stroke-linecap="round" stroke-dasharray="4.639636,3.309741" stroke-linejoin="round" fill="none" stroke="#526864" d="M613.6 2132.5H641L730.3331 2043.1669"/>
 <path transform="matrix(1,0,0,-1,0,2581.9)" stroke-width="1.519881" stroke-linecap="round" stroke-dasharray="4.639636,3.309741" stroke-linejoin="round" fill="none" stroke="#526864" d="M739.6669 2033.8331 879.6 1893.9V1846.9L913.7552 1812.7448"/>
 <path transform="matrix(1,0,0,-1,0,2581.9)" stroke-width="1.519881" stroke-linecap="round" stroke-dasharray="4.639636,3.309741" stroke-linejoin="round" fill="none" stroke="#526864" d="M649.4 2286.1V2286.1 2185.468L921.1 1913.768"/>
-<path transform="matrix(1,0,0,-1,0,2581.9)" stroke-width="1.519881" stroke-linecap="round" stroke-dasharray="4.639636,3.309741" stroke-linejoin="round" fill="none" stroke="#526864" d="M719.9 2115H898.4"/>
-<path transform="matrix(1,0,0,-1,0,2581.9)" stroke-width="1.519881" stroke-linecap="round" stroke-dasharray="4.639636,3.309741" stroke-linejoin="round" fill="none" stroke="#526864" d="M911.6 2115H928.5"/>
+<path transform="matrix(1,0,0,-1,0,2581.9)" stroke-width="1.519881" stroke-linecap="round" stroke-dasharray="4.639636,3.309741" stroke-linejoin="round" fill="none" stroke="#526864" d="M719.9 2115H916.0093"/>
 <path transform="matrix(1,0,0,-1,0,2581.9)" stroke-width="1.519881" stroke-linecap="round" stroke-dasharray="4.639636,3.309741" stroke-linejoin="round" fill="none" stroke="#526864" d="M735 2099.9V1893.9"/>
 <path transform="matrix(1,0,0,-1,0,2581.9)" stroke-width="1.519881" stroke-linecap="round" stroke-dasharray="4.639636,3.309741" stroke-linejoin="round" fill="none" stroke="#526864" d="M735 1893.9 708 1866.9V1800.4"/>
 <path transform="matrix(1,0,0,-1,0,2581.9)" stroke-width="1.519881" stroke-linecap="round" stroke-dasharray="4.639636,3.309741" stroke-linejoin="round" fill="none" stroke="#526864" d="M735 1893.9 757 1871.9V1775.0564"/>
@@ -8281,8 +8280,6 @@
 <path transform="matrix(1,0,0,-1,62.8442,2581.9)" stroke-width=".399969" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#526864" d="M918.705 1807.795 911.3511 1811.1891 915.3109 1815.1489Z"/>
 <path transform="matrix(1,0,0,-1,0,2581.9)" d="M903.9911 1991.5089 896.6372 1994.903 900.597 1998.8628Z" fill="#526864"/>
 <path transform="matrix(1,0,0,-1,0,2581.9)" stroke-width=".399969" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#526864" d="M903.9911 1991.5089 896.6372 1994.903 900.597 1998.8628Z"/>
-<path transform="matrix(1,0,0,-1,0,2581.9)" d="M935.5 2115 927.9 2112.2V2117.8Z" fill="#526864"/>
-<path transform="matrix(1,0,0,-1,0,2581.9)" stroke-width=".399969" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#526864" d="M935.5 2115 927.9 2112.2V2117.8Z"/>
 <path transform="matrix(1,0,0,-1,0,2581.9)" d="M708 1793.4 705.2 1801H710.8Z" fill="#526864"/>
 <path transform="matrix(1,0,0,-1,0,2581.9)" stroke-width=".399969" stroke-linecap="butt" stroke-miterlimit="10" stroke-linejoin="miter" fill="none" stroke="#526864" d="M708 1793.4 705.2 1801H710.8Z"/>
 <path transform="matrix(1,0,0,-1,0,2581.9)" d="M757 1768.0564 754.2 1775.6564H759.8Z" fill="#526864"/>
@@ -27743,7 +27740,7 @@
 <use data-text=" " xlink:href="#font_1015_3" transform="matrix(12.2,0,0,-12.2,2485.2044,3025.5)" fill="#506467"/>
 <use data-text="3" xlink:href="#font_1015_22" transform="matrix(12.2,0,0,-12.2,2488.3643,3025.5)" fill="#506467"/>
 <use data-text="4" xlink:href="#font_1015_23" transform="matrix(12.2,0,0,-12.2,2495.3306,3025.5)" fill="#506467"/>
-<use data-text="5" xlink:href="#font_1015_24" transform="matrix(12.2,0,0,-12.2,2502.2969,3025.5)" fill="#506467"/>
+<use data-text="6" xlink:href="#font_1015_25" transform="matrix(12.2,0,0,-12.2,2502.2969,3025.5)" fill="#506467"/>
 <use data-text=" " xlink:href="#font_1015_3" transform="matrix(12.2,0,0,-12.2,2509.2633,3025.5)" fill="#506467"/>
 <use data-text="&#x00b7;" xlink:href="#font_1015_121" transform="matrix(12.2,0,0,-12.2,2512.423,3025.5)" fill="#506467"/>
 <use data-text=" " xlink:href="#font_1015_3" transform="matrix(12.2,0,0,-12.2,2515.6195,3025.5)" fill="#506467"/>
