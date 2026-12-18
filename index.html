@@ -182,7 +182,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 <script>
 (function(){ /* new build online? then reload once with the build id, so no stale cached page stays (Tony 4.12.2026) */
-  const B = '366-1797611255';
+  const B = '366-1797625280';
   try { fetch('build.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(j => {
     if (j && j.b && j.b !== B && new URLSearchParams(location.search).get('b') !== j.b)
       location.replace(location.pathname + '?b=' + encodeURIComponent(j.b) + location.hash);
