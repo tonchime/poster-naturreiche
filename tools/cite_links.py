@@ -44,7 +44,7 @@ def linkify(s, n, seen):
                     tg = f'{k}-{paras[min(i, len(paras) - 1)]}'
                 else:
                     tg = k; REPORT.append(f'[{n}] {cit[a:b]}: kein gelber Absatz für Nota [{n}] in {k}, Link auf den Vortrag')
-                out.append(cit[pos:a]); out.append(f'<a class="cite" href="fonti/libro.html?v=2#{tg}" target="_blank" rel="noopener">{cit[a:b]}</a>'); pos = b
+                out.append(cit[pos:a]); out.append(f'<a class="cite" href="fonti/libro.html?v=3#{tg}" target="_blank" rel="noopener">{cit[a:b]}</a>'); pos = b
         out.append(cit[pos:]); return ''.join(out)
     return CIT.sub(rep, s)
 def main(path):
