@@ -30,6 +30,8 @@ def groups(cit):
         yield ga, toks
 def linkify(s, n, seen):
     if 'class="cite"' in s: return s
+    # Links aus der PDF (seit v367 liegen URI-Links auf den Angaben) zuerst zu Text machen
+    s = re.sub(r'<a href="https://tonchime\.github\.io/poster-naturreiche/fonti/[^"]*"[^>]*>(.*?)</a>', r'\1', s)
     def rep(mc):
         cit = mc.group(0); out = []; pos = 0
         for ga, toks in groups(cit):
