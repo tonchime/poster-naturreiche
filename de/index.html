@@ -99,6 +99,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .also { font-size: 14px; color: var(--muted); margin: 12px 0 0 }
 .chip { display: inline-block; margin: 2px 4px 2px 0; text-decoration: none; border: 1px solid var(--rule); border-radius: 5px; padding: 1px 7px; color: var(--green); font-size: 13.5px }
 .ref { white-space: nowrap }
+.ref.chip { white-space: normal }
 .fonti h3 { font-size: .95rem; margin: 8px 0 6px }
 .fl { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px }
 .tk { font-size: 14px; text-align: center }
@@ -189,12 +190,12 @@ document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
 })();
 </script>
-  <span class="lang" role="group" aria-label="Sprache"><a class="lt" lang="it" href="../" title="Italiano">IT</a><button type="button" class="lt" aria-pressed="true" lang="de" title="Deutsch">DE</button><button type="button" class="lt soon" aria-disabled="true" lang="en" data-hint="English: in preparation" title="English: in preparation">EN</button><span class="lhint" id="lhint" role="status" hidden></span></span>
+  <span class="lang" role="group" aria-label="Sprache"><a class="lt" lang="it" href="../" title="Italiano">IT</a><button type="button" class="lt" aria-pressed="true" lang="de" title="Deutsch">DE</button><a class="lt" lang="en" href="../en/" title="English">EN</a><span class="lhint" id="lhint" role="status" hidden></span></span>
   <span class="nm">Der Mensch und die Naturreiche in der Erdgeschichte nach Steiner</span>
   <span class="zoom" id="zoom"><button type="button" id="zout" aria-label="Verkleinern">−</button><output id="zval">100%</output><button type="button" id="zin" aria-label="Vergrößern">+</button></span>
   <button type="button" class="infob" aria-label="Info" title="Info" aria-expanded="false" aria-haspopup="true">?</button>
   <nav class="seg" aria-label="Navigation"><button type="button" id="bp" aria-pressed="true">Poster</button><button type="button" id="br" aria-pressed="false" data-goatcounter-click="poster-naturreiche (DE): Lesen" data-goatcounter-title="poster-naturreiche (DE): Lesen">Lesen</button><a href="../fonti/fonti-de.html?v=d9">Quellen</a><button type="button" class="pdfb" aria-expanded="false" aria-haspopup="true">Drucken</button></nav>
-  <div class="pdfm" hidden><a href="../pdf/poster_druck_de.pdf" download data-goatcounter-click="poster-naturreiche (DE): Drucken, Poster" data-goatcounter-title="poster-naturreiche (DE): Drucken, Poster">Poster zum Drucken (91 × 102 cm)</a></div><div class="infom" hidden><p><b>Version 371 · 20.12.2026</b></p><p>Erarbeitet von Tony Chimento nach dem Schema von Kees Zoeteman, <i>Gaiasofia</i>, Filadelfia Editore, Abb. 5.4</p></div>
+  <div class="pdfm" hidden><a href="../pdf/poster_druck_de.pdf" download data-goatcounter-click="poster-naturreiche (DE): Drucken, Poster" data-goatcounter-title="poster-naturreiche (DE): Drucken, Poster">Poster zum Drucken (91 × 102 cm)</a><a href="../fonti/Quellen_Steiner_Buch_16x23.pdf" download data-goatcounter-click="poster-naturreiche (DE): Drucken, Quellen" data-goatcounter-title="poster-naturreiche (DE): Drucken, Quellen">Quellen zum Drucken (16 × 23 cm, 242 Seiten)</a><a href="../fonti/Quellen_Steiner_Umschlag_16x23.pdf" download data-goatcounter-click="poster-naturreiche (DE): Drucken, Umschlag" data-goatcounter-title="poster-naturreiche (DE): Drucken, Umschlag">Umschlag der Quellen (16 × 23 cm)</a></div><div class="infom" hidden><p><b>Version 371 · 20.12.2026</b></p><p>Erarbeitet von Tony Chimento nach dem Schema von Kees Zoeteman, <i>Gaiasofia</i>, Filadelfia Editore, Abb. 5.4</p></div>
 </div>
 
 <main id="poster">

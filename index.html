@@ -99,6 +99,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .also { font-size: 14px; color: var(--muted); margin: 12px 0 0 }
 .chip { display: inline-block; margin: 2px 4px 2px 0; text-decoration: none; border: 1px solid var(--rule); border-radius: 5px; padding: 1px 7px; color: var(--green); font-size: 13.5px }
 .ref { white-space: nowrap }
+.ref.chip { white-space: normal }
 .fonti h3 { font-size: .95rem; margin: 8px 0 6px }
 .fl { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px }
 .tk { font-size: 14px; text-align: center }
@@ -188,7 +189,7 @@ document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
 })();
 </script>
-  <span class="lang" role="group" aria-label="Lingua"><button type="button" class="lt" aria-pressed="true" lang="it" title="Italiano">IT</button><a class="lt" lang="de" href="de/" title="Deutsch">DE</a><button type="button" class="lt soon" aria-disabled="true" lang="en" data-hint="English: in preparation" title="English: in preparation">EN</button><span class="lhint" id="lhint" role="status" hidden></span></span>
+  <span class="lang" role="group" aria-label="Lingua"><button type="button" class="lt" aria-pressed="true" lang="it" title="Italiano">IT</button><a class="lt" lang="de" href="de/" title="Deutsch">DE</a><a class="lt" lang="en" href="en/" title="English">EN</a><span class="lhint" id="lhint" role="status" hidden></span></span>
   <span class="nm">L&#x27;uomo e i regni della natura nella storia della Terra secondo Steiner</span>
   <span class="zoom" id="zoom"><button type="button" id="zout" aria-label="Riduci">−</button><output id="zval">100%</output><button type="button" id="zin" aria-label="Ingrandisci">+</button></span>
   <button type="button" class="infob" aria-label="Info" title="Info" aria-expanded="false" aria-haspopup="true">?</button>
