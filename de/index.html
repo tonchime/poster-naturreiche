@@ -163,6 +163,9 @@ body::before { background: var(--green) }
 [id^="n"], [id^="f"] { scroll-margin-top: 120px }
 @media (max-width: 600px) { .seg { order: 9; flex: 1 1 100%; display: flex } .seg > * { flex: 1 1 0; text-align: center; padding: 6px 2px } }
 /* Inhaltsverzeichnis der Lettura wie bei schema-universale: am Handy zugeklappt, ab 900 px offen */
+/* Knopf zum Inhaltsverzeichnis, unten links (Tony 2.1.2027) */
+#toc{right:auto;left:max(16px,calc(env(safe-area-inset-left,0px) + 16px));background:#fffdf7;color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green),0 6px 18px rgba(22,47,51,.14)}
+@media print{#toc{display:none}}
 .idx{border:1px solid var(--rule);border-radius:8px;background:#fff;margin:18px 0 0}
 .idx summary{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;font-weight:700;color:var(--green);cursor:pointer;list-style:none}
 .idx summary::-webkit-details-marker{display:none}
@@ -252,6 +255,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!m.hidden){
 </div><div><h3>Dieses Poster online</h3><p>QR-Code scannen, um die Webfassung zu öffnen, auch auf dem Handy.</p><p class="u"><a href="https://tonchime.github.io/poster-naturreiche/de/" target="_blank" rel="noopener">https://tonchime.github.io/poster-naturreiche/de/</a></p></div></section><p class="credit"><span>Erarbeitet von Tony Chimento</span> <span>nach dem Schema</span> <span>von Kees Zoeteman, <i>Gaiasofia</i>,</span> <span>Filadelfia Editore, Abb. 5.4</span></p><p class="ver">Version 371 · 20.12.2026</p>
  </div>
 </main>
+<button class="back" id="toc" type="button" hidden>☰ Inhalt</button>
 <button class="back" id="back" type="button" hidden>↩ Zurück</button>
 <div class="pop" id="pop" role="dialog" aria-modal="false" hidden></div>
 
@@ -393,6 +397,13 @@ window.addEventListener('scroll', () => { if (!pop.hidden) pop.hidden = true; },
     window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - $('.bar').getBoundingClientRect().bottom - (el.matches('.note') ? 20 : 6));
     if (el.matches('.note')) { el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); } });
 })();
+/* Knopf zum Inhaltsverzeichnis: sichtbar, sobald das Verzeichnis nach oben verschwunden ist. Klappt es auf, rücken die gemerkten Stellen mit */
+{ const toc = $('#toc'), ix = $('#indice'), low = () => $('.bar').getBoundingClientRect().bottom,
+    upd = () => { const r = ix.getBoundingClientRect(); toc.hidden = !r.height || r.bottom > low() };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); new ResizeObserver(upd).observe(ix.closest('main'));
+  toc.onclick = () => { const y = scrollY, h = ix.offsetHeight; ix.open = true; const d = ix.offsetHeight - h;
+    backY = backY.map(v => v + d); backY.push(y + d);
+    back.hidden = false; scrollTo(0, scrollY + ix.getBoundingClientRect().top - low() - 14) } }
 /* fit toggles */
 document.querySelectorAll('.fit').forEach(b => b.onclick = () => {
   const sc = b.closest('.sec').querySelector('.scroller'); const on = !sc.classList.contains('fitted');
