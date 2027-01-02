@@ -271,13 +271,15 @@ const BOOK = [22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38
 const $ = s => document.querySelector(s);
 const poster = $('#poster'), read = $('#read'), bp = $('#bp'), br = $('#br'), zoomBox = $('#zoom'), pop = $('#pop'), back = $('#back');
 let mode = null;
+/* Ausgangsstellen der Sprünge; „Torna indietro“ geht immer genau einen Sprung zurück (Tony 2.1.2027) */
+let backY = [];
 const pos = {}; try { ['poster', 'read'].forEach(k => { const v = sessionStorage.getItem('y-' + k); if (v !== null) pos[k] = +v; }); } catch (e) {}
 function setMode(m, keep) {
   if (mode) { pos[mode] = window.scrollY; try { sessionStorage.setItem('y-' + mode, String(window.scrollY)); } catch (e) {} }
   mode = m; try { sessionStorage.setItem('site-mode', m); } catch (e) {}
   poster.hidden = m !== 'poster'; read.hidden = m !== 'read'; zoomBox.hidden = m !== 'poster';
   bp.setAttribute('aria-pressed', m === 'poster'); br.setAttribute('aria-pressed', m === 'read');
-  pop.hidden = true; back.hidden = true;
+  pop.hidden = true; back.hidden = true; backY = [];
   if (!keep) window.scrollTo(0, pos[m] || 0);
 }
 const go2 = m => { setMode(m); try { history.replaceState(null, '', location.pathname + location.search + (m === 'poster' ? '#poster' : '#lettura')); } catch (e) {} };
@@ -347,11 +349,10 @@ function showInPoster(t, v) {
   f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center', inline: 'nearest' });
 }
 /* reading view jumps */
-let backY = null;
 function jump(t, v) {
   const el = t === 'n' ? document.getElementById('n' + v) : t === 'f' ? document.getElementById('f' + v) : null;
   if (!el) return;
-  if (backY === null) backY = window.scrollY;
+  backY.push(window.scrollY);
   back.hidden = false;
   el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
   el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200);
@@ -361,7 +362,7 @@ function showSec(a) {
   const sc = sec.querySelector('.scroller'), cv = sc.querySelector('.canvas');
   const rs = a.dataset.sr.split(';').map(r => r.split(',').map(Number));
   const cx = rs.reduce((t, r) => t + r[0] + r[2] / 2, 0) / rs.length, cy = rs.reduce((t, r) => t + r[1] + r[3] / 2, 0) / rs.length;
-  if (backY === null) backY = window.scrollY;
+  backY.push(window.scrollY);
   back.hidden = false;
   sc.scrollLeft = cx / 100 * cv.offsetWidth - sc.clientWidth / 2;
   rs.forEach(r => { const f = document.createElement('div'); f.className = 'flash long';
@@ -369,7 +370,7 @@ function showSec(a) {
   const y = cv.getBoundingClientRect().top + window.scrollY + cy / 100 * cv.offsetHeight - window.innerHeight / 2;
   window.scrollTo({ top: Math.max(0, y), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
-back.onclick = () => { if (backY !== null) window.scrollTo({ top: backY, behavior: 'smooth' }); backY = null; back.hidden = true; };
+back.onclick = () => { if (backY.length) window.scrollTo({ top: backY.pop(), behavior: 'smooth' }); back.hidden = !backY.length; };
 document.addEventListener('click', e => {
   const sj = e.target.closest('a.sj');
   if (sj) { e.preventDefault(); showSec(sj); return; }
@@ -388,7 +389,7 @@ window.addEventListener('scroll', () => { if (!pop.hidden) pop.hidden = true; },
 (function(){
   const ix = $('#indice'); ix.open = matchMedia('(min-width: 900px)').matches;
   ix.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault();
-    const el = document.getElementById(a.hash.slice(1)); backY = window.scrollY; back.hidden = false;
+    const el = document.getElementById(a.hash.slice(1)); backY.push(window.scrollY); back.hidden = false;
     window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - $('.bar').getBoundingClientRect().bottom - (el.matches('.note') ? 20 : 6));
     if (el.matches('.note')) { el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2200); } });
 })();
